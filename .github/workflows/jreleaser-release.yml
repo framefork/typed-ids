@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   release:
-    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-jreleaser-release.yml@v0.7.1
+    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-jreleaser-release.yml@v0.7.2
     with:
       version: ${{ inputs.version }}
       next-version: ${{ inputs.nextVersion }}
