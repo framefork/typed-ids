@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   publish:
-    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-publish-test-results.yml@v0.8.0
+    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-publish-test-results.yml@v0.10.0
