@@ -1,12 +1,17 @@
 pluginManagement {
     repositories {
+        maven {
+            name = "framefork"
+            url = uri("https://maven.framefork.org")
+            content { includeGroupAndSubgroups("org.framefork.build") }
+        }
         gradlePluginPortal()
         mavenCentral()
     }
 }
 
 plugins {
-    id("org.framefork.build") version "0.6.0"
+    id("org.framefork.build") version "0.8.0"
 }
 
 framefork {
