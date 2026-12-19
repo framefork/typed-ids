@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version'
+        required: true
+      nextVersion:
+        description: 'Next version after release (-SNAPSHOT will be added automatically)'
+        required: true
+
+permissions: {}
+
+jobs:
+  release:
+    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-maven-repository-release.yml@v0.10.0
+    permissions:
+      actions: read
+      attestations: write
+      contents: write
+      id-token: write
+    with:
+      version: ${{ inputs.version }}
+      next-version: ${{ inputs.nextVersion }}
+      java-version: '25'
+      signing-key: E8457D2A038F2D3DAA2994120FDC1B69A9BFA044
+      deploy-to: maven-central
+    secrets:
+      GPG_SECRET_KEY: ${{ secrets.JRELEASER_GPG_SECRET_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.JRELEASER_GPG_PASSPHRASE }}
+      MAVENCENTRAL_USERNAME: ${{ secrets.JRELEASER_MAVENCENTRAL_USERNAME }}
+      MAVENCENTRAL_TOKEN: ${{ secrets.JRELEASER_MAVENCENTRAL_TOKEN }}
