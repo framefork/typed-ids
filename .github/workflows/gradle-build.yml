@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-gradle-build.yml@v0.10.0
+    uses: framefork/framefork-gradle-plugins/.github/workflows/shared-gradle-build.yml@v0.11.0
     with:
       check-lockfiles: true
 
