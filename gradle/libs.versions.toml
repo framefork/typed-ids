@@ -36,9 +36,9 @@ hibernate-orm-v72 = { group = "org.hibernate.orm", name = "hibernate-core", vers
 hibernate-orm-v72-latest = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.2.26.Final" } # the newest 7.2 patch
 hibernate-orm-v73 = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.3.13.Final" }
 hibernate-orm-v74 = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.4.18.Final" }
-hibernate-orm-v80 = { group = "org.hibernate.orm", name = "hibernate-core", version = "8.0.0.CR1" }
+hibernate-orm-v80 = { group = "org.hibernate.orm", name = "hibernate-core", version = "8.0.0.CR3" }
 hibernate-models-v72 = { group = "org.hibernate.models", name = "hibernate-models", version = "1.0.0" }
-hibernate-models-v80 = { group = "org.hibernate.models", name = "hibernate-models", version = "1.3.4" }
+hibernate-models-v80 = { group = "org.hibernate.models", name = "hibernate-models", version = "1.3.5" }
 hibernate-orm-testing-v72 = { group = "org.framefork.testing", name = "hibernate-orm-testing-72", version.ref = "hibernateOrmTesting" }
 hibernate-orm-testing-v80 = { group = "org.framefork.testing", name = "hibernate-orm-testing-80", version.ref = "hibernateOrmTesting" }
 hibernate-orm-types-v72 = { group = "org.framefork", name = "hibernate-orm-types-72", version.ref = "hibernateOrmTypes" }
