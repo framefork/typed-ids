@@ -13,7 +13,7 @@ import org.hibernate.type.descriptor.java.MutabilityPlan;
 import org.hibernate.type.descriptor.jdbc.AdjustableJdbcType;
 import org.hibernate.type.descriptor.jdbc.JdbcType;
 import org.hibernate.type.descriptor.jdbc.JdbcTypeIndicators;
-import org.hibernate.usertype.DynamicParameterizedType;
+import org.hibernate.usertype.ParameterizedType;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -26,8 +26,7 @@ import java.lang.reflect.Type;
 import java.util.Objects;
 import java.util.Properties;
 
-@SuppressWarnings("removal") // DynamicParameterizedType usage
-public class ObjectBigIntIdJavaType implements BasicJavaType<ObjectBigIntId<?>>, DynamicParameterizedType, Serializable
+public class ObjectBigIntIdJavaType implements BasicJavaType<ObjectBigIntId<?>>, ParameterizedType, Serializable
 {
 
     private final LongJavaType inner;

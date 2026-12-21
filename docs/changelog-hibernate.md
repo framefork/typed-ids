@@ -63,7 +63,7 @@ The Hibernate SPI surface we implement/extend (from the `-72` module, the curren
 | typed-ids class | Hibernate type(s) it extends/implements | Package |
 |---|---|---|
 | `common/hibernate/ImmutableType<T, JavaTypeType>` | `UserType<T>`, `EnhancedUserType<T>`, `Type`, `SqmExpressible<T>`, `SqmDomainType<T>`, `MutabilityPlanExposer<T>`, `DynamicParameterizedType`, `TypeConfigurationAware` | `org.hibernate.usertype` / `org.hibernate.type` / `org.hibernate.query.sqm.*` / `org.hibernate.type.descriptor.java` |
-| `uuid/hibernate/ObjectUuidJavaType`, `bigint/hibernate/ObjectBigIntIdJavaType` | `BasicJavaType<T>`, `DynamicParameterizedType` | `org.hibernate.type.descriptor.java`, `org.hibernate.usertype` |
+| `uuid/hibernate/ObjectUuidJavaType`, `bigint/hibernate/ObjectBigIntIdJavaType` | `BasicJavaType<T>`, `ParameterizedType` | `org.hibernate.type.descriptor.java`, `org.hibernate.usertype` |
 | `uuid/hibernate/ObjectUuidType`, `bigint/hibernate/ObjectBigIntIdType` | `ImmutableType<…>` (concrete, declare `getName()`/`getSqlType()`) | — |
 | `uuid/hibernate/jdbc/NativeUuidJdbcType` | extends `UUIDJdbcType` | `org.hibernate.type.descriptor.jdbc` |
 | `uuid/hibernate/jdbc/BinaryUuidJdbcType` | extends `VarbinaryJdbcType` | `org.hibernate.type.descriptor.jdbc` |
