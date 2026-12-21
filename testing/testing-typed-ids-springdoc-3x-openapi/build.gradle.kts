@@ -2,7 +2,7 @@ plugins {
     id("org.framefork.build.library-internal")
     alias(libs.plugins.spring.boot.v40) apply false
     id("org.springdoc.openapi-gradle-plugin") version "1.9.0"
-    id("org.openapi.generator") version "7.17.0"
+    id("org.openapi.generator") version "7.28.0"
 }
 
 dependencies {
