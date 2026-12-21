@@ -6,7 +6,7 @@ dependencies {
     implementation(project(":typed-ids"))
     implementation(project(":typed-ids-jackson3"))
 
-    api(platform("org.springframework.boot:spring-boot-dependencies:4.0.0"))
+    api(platform(libs.spring.boot.dependencies.v40))
     api("org.springframework.boot:spring-boot-starter-json")
 
     annotationProcessor(project(":typed-ids-index-java-classes-processor"))

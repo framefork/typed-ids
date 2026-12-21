@@ -1,6 +1,6 @@
 plugins {
     id("org.framefork.build.library-internal")
-    id("org.springframework.boot") version "4.0.7" apply false
+    alias(libs.plugins.spring.boot.v40) apply false
     id("org.springdoc.openapi-gradle-plugin") version "1.9.0"
     id("org.openapi.generator") version "7.17.0"
 }
@@ -11,7 +11,7 @@ dependencies {
     implementation(project(":typed-ids-openapi-swagger2"))
     implementation(project(":typed-ids-openapi-swagger3")) // as a Boot 4 starter does: on springdoc 3.0.x (swagger-core 2.2.x) it must stay dormant
 
-    api(platform("org.springframework.boot:spring-boot-dependencies:4.0.7"))
+    api(platform(libs.spring.boot.dependencies.v40))
     api("org.springframework.boot:spring-boot-starter-web")
     api("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3")
 

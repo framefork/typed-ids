@@ -7,6 +7,10 @@ hibernateOrmTesting = "0.1.0"
 hibernateOrmTypes = "0.1.0"
 springBoot = "3.5.8"
 springBoot401 = "4.0.1"
+# the Spring Boot BOMs the testing modules run on: the newest patch of each Boot line
+springBoot40 = "4.0.11"
+springBoot41 = "4.1.4"
+springBoot42 = "4.2.1"
 
 [libraries]
 uuidGenerator = { module = "com.fasterxml.uuid:java-uuid-generator", version = "5.1.1" }
@@ -52,6 +56,9 @@ spring-boot-v401 = { group = "org.springframework.boot", name = "spring-boot", v
 spring-boot-autoconfigure-v401 = { group = "org.springframework.boot", name = "spring-boot-autoconfigure", version.ref = "springBoot401" }
 spring-boot-test-v401 = { group = "org.springframework.boot", name = "spring-boot-test", version.ref = "springBoot401" }
 spring-boot-configuration-processor = { group = "org.springframework.boot", name = "spring-boot-configuration-processor", version.ref = "springBoot401" }
+spring-boot-dependencies-v40 = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "springBoot40" }
+spring-boot-dependencies-v41 = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "springBoot41" }
+spring-boot-dependencies-v42 = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "springBoot42" }
 
 # Floors the Spring Boot starters pin, so a build without the Boot BOM still resolves at least these versions. Each floor is the higher of
 # what the first release of the starter's Boot minor manages (docs/spring-boot-compat-matrix.md §5) and what the typed-ids modules the starter
@@ -65,3 +72,6 @@ starter-floor-boot41-spring = { group = "org.springframework", name = "spring-co
 starter-floor-boot42-hibernate = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.4.5.Final" }
 starter-floor-boot42-jackson = { group = "tools.jackson.core", name = "jackson-databind", version = "3.1.5" }
 starter-floor-boot42-spring = { group = "org.springframework", name = "spring-core", version = "7.1.0-M1" }
+
+[plugins]
+spring-boot-v40 = { id = "org.springframework.boot", version.ref = "springBoot40" }
