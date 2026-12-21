@@ -6,9 +6,11 @@ plugins {
 dependencies {
     api(project(":typed-ids"))
 
-    // compileOnly: the app's swagger-core line comes from its springdoc (or its own declaration), and a Boot 4 starter pulls this module
-    // next to typed-ids-openapi-swagger2, so forcing swagger-core here would put two swagger-core lines on one classpath.
+    // compileOnly: the application's springdoc, or its own declaration, brings swagger-core. An application on swagger-core 2 gets a warning (SwaggerCore2Warning);
+    // a transitive swagger-core 3 from here would put a second jar with the same classes on its classpath instead.
     compileOnly(libs.swagger.v3.core)
+
+    implementation(libs.slf4j.api) // the warning about swagger-core 2 must also reach applications without Spring
 
     // The Boot auto-config (@AutoConfiguration + @ConfigurationProperties) compiles against these,
     // but stays dormant for non-Boot consumers: the imports file is only read by Boot and the conditions gate the bean.
@@ -18,7 +20,7 @@ dependencies {
 
     // Only SpringDocUtils, to register typed ids as simple types for @ParameterObject; the registration is skipped without SpringDoc on the classpath.
     // Not transitive: SpringDoc's own swagger-core and Spring Boot dependencies must not reach this module's compile classpath.
-    compileOnly(libs.springdoc.openapi.starter.common.v300) {
+    compileOnly(libs.springdoc.openapi.starter.common.v321) {
         isTransitive = false
     }
 
@@ -29,8 +31,6 @@ dependencies {
     testImplementation(libs.spring.boot.v401)
     testImplementation(libs.spring.boot.autoconfigure.v401)
     testImplementation(libs.spring.boot.test.v401)
-    // typed-ids-openapi-swagger2 on the same classpath proves that only this module's converter and auto-config act on swagger-core 3
-    testImplementation(project(":typed-ids-openapi-swagger2"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 

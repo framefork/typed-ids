@@ -15,6 +15,7 @@ final class SwaggerCoreLineTest
     {
         assertThat(SwaggerCoreLine.jsonMapperTypeName(getClass().getClassLoader())).isEqualTo(SwaggerCoreLine.JACKSON3_OBJECT_MAPPER);
         assertThat(SwaggerCoreLine.isSwaggerCore3(getClass().getClassLoader())).isTrue();
+        assertThat(SwaggerCoreLine.isSwaggerCore2(getClass().getClassLoader())).isFalse();
     }
 
     @Test
@@ -23,6 +24,7 @@ final class SwaggerCoreLineTest
         try (var withoutSwagger = new URLClassLoader(new URL[0], ClassLoader.getPlatformClassLoader())) {
             assertThat(SwaggerCoreLine.jsonMapperTypeName(withoutSwagger)).isNull();
             assertThat(SwaggerCoreLine.isSwaggerCore3(withoutSwagger)).isFalse();
+            assertThat(SwaggerCoreLine.isSwaggerCore2(withoutSwagger)).isFalse();
         }
     }
 

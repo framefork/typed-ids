@@ -28,10 +28,16 @@ public class TypedIdsModelConverter implements ModelConverter
     public static boolean idsAsRef = Objects.equals(System.getProperty(IDS_AS_REFS_PROPERTY_NAME, "true"), "true");
 
     /**
-     * swagger-core loads every {@link ModelConverter} it finds through {@link java.util.ServiceLoader}, so with typed-ids-openapi-swagger2 next to this module,
-     * both converters get registered. Each one only acts on its own swagger-core line and passes everything else down the chain.
+     * swagger-core loads every {@link ModelConverter} it finds through {@link java.util.ServiceLoader}, so swagger-core 2.x loads this converter too.
+     * There it passes everything down the chain.
      */
     private static final boolean ACTIVE = SwaggerCoreLine.isSwaggerCore3(TypedIdsModelConverter.class.getClassLoader());
+
+    static {
+        if (SwaggerCoreLine.isSwaggerCore2(TypedIdsModelConverter.class.getClassLoader())) {
+            SwaggerCore2Warning.logOnce();
+        }
+    }
 
     @SuppressWarnings("rawtypes")
     @Nullable

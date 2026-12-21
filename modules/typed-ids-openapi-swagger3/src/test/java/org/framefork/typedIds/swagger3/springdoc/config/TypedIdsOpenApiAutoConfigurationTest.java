@@ -13,12 +13,15 @@ final class TypedIdsOpenApiAutoConfigurationTest
 {
 
     private final ApplicationContextRunner contextRunner = new ApplicationContextRunner()
-        .withConfiguration(AutoConfigurations.of(TypedIdsOpenApiAutoConfiguration.class));
+        .withConfiguration(AutoConfigurations.of(TypedIdsOpenApiAutoConfiguration.class, TypedIdsSwaggerCore2WarningAutoConfiguration.class));
 
     @Test
     void registersTheConverterOnSwaggerCore3()
     {
-        contextRunner.run(context -> assertThat(context).hasSingleBean(TypedIdsModelConverter.class));
+        contextRunner.run(context -> {
+            assertThat(context).hasSingleBean(TypedIdsModelConverter.class);
+            assertThat(context).doesNotHaveBean(TypedIdsSwaggerCore2WarningAutoConfiguration.class);
+        });
     }
 
     @Test
@@ -36,7 +39,11 @@ final class TypedIdsOpenApiAutoConfigurationTest
     {
         contextRunner
             .withClassLoader(new FilteredClassLoader(Json.class))
-            .run(context -> assertThat(context).doesNotHaveBean(TypedIdsModelConverter.class));
+            .run(context -> {
+                assertThat(context).hasNotFailed();
+                assertThat(context).doesNotHaveBean(TypedIdsModelConverter.class);
+                assertThat(context).doesNotHaveBean(TypedIdsSwaggerCore2WarningAutoConfiguration.class);
+            });
     }
 
 }
