@@ -35,7 +35,7 @@ Minimum supported Java is 17.
 
 ### Supported versions
 
-typed-ids 1.x supports Spring Boot 4.0.1 – 4.1.x, Spring Framework 7 and Hibernate ORM 7.2 – 7.4.
+typed-ids 1.x supports Spring Boot 4.0.1 – 4.2.x, Spring Framework 7 and Hibernate ORM 7.2 – 7.4.
 
 ### Spring Boot 3, Spring Framework 6 and Hibernate ORM 6.x, 7.0, 7.1
 
@@ -62,8 +62,7 @@ If you are on Spring Boot, you can skip picking the individual Hibernate / Jacks
 |-------------------|-------------------------------------------------------------------------------------------------------------------------------------|--------------------------|-----------------|---------|
 | 4.0.1 – 4.0.x     | [org.framefork:typed-ids-spring-boot-40](https://central.sonatype.com/artifact/org.framefork/typed-ids-spring-boot-40)              | `typed-ids-hibernate-72` | 7.2.0           | 3.x     |
 | 4.1.x             | [org.framefork:typed-ids-spring-boot-41](https://central.sonatype.com/artifact/org.framefork/typed-ids-spring-boot-41)              | `typed-ids-hibernate-72` | 7.4.1           | 3.x     |
-
-`typed-ids-spring-boot-42` (Hibernate 7.4, Jackson 3.x) is in the repository and tested against the Spring Boot 4.2 release candidates, but not published while Spring Boot 4.2.0 is not GA.
+| 4.2.x             | [org.framefork:typed-ids-spring-boot-42](https://central.sonatype.com/artifact/org.framefork/typed-ids-spring-boot-42)              | `typed-ids-hibernate-72` | 7.4.15          | 3.x     |
 
 The Hibernate module column is the typed-ids module the starter pulls; the Hibernate floor is the `hibernate-core` version the starter pins. Each starter also pins Hibernate, Jackson and Spring Framework floors, so a build without the Spring Boot BOM still gets at least those: the versions the first release of its Boot minor manages, or the version the typed-ids modules it pulls declare when that one is higher.
 
