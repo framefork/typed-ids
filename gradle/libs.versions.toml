@@ -35,7 +35,7 @@ datasource-hikaricp = { module = "com.zaxxer:HikariCP", version = "7.1.0" }
 postgresql = { module = "org.postgresql:postgresql", version = "42.7.15" }
 mysql = { module = "com.mysql:mysql-connector-j", version = "9.4.0" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.12" }
-slf4j-api = { module = "org.slf4j:slf4j-api", version = "1.7.36" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version = "2.0.17" } # the floor typed-ids declares: what Spring Boot 4.0.1 manages, the lowest 2.0.x among the supported Boot versions
 hibernate-orm-v72 = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.2.0.Final" } # the floor of typed-ids-hibernate-72
 hibernate-orm-v72-latest = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.2.26.Final" } # the newest 7.2 patch
 hibernate-orm-v73 = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.3.13.Final" }
