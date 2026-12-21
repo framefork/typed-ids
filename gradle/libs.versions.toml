@@ -27,7 +27,7 @@ testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version
 testcontainers-base = { module = "org.testcontainers:testcontainers" }
 testcontainers-postgresql = { module = "org.testcontainers:postgresql" }
 testcontainers-mysql = { module = "org.testcontainers:mysql" }
-datasource-hikaricp = { module = "com.zaxxer:HikariCP", version = "5.1.0" }
+datasource-hikaricp = { module = "com.zaxxer:HikariCP", version = "7.1.0" }
 postgresql = { module = "org.postgresql:postgresql", version = "42.7.8" }
 mysql = { module = "com.mysql:mysql-connector-j", version = "9.4.0" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.12" }
