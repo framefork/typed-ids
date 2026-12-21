@@ -33,7 +33,7 @@ logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.12
 slf4j-api = { module = "org.slf4j:slf4j-api", version = "1.7.36" }
 hibernate-orm-v72 = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.2.0.Final" }
 hibernate-orm-v73 = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.3.13.Final" }
-hibernate-orm-v74 = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.4.15.Final" }
+hibernate-orm-v74 = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.4.18.Final" }
 hibernate-orm-v80 = { group = "org.hibernate.orm", name = "hibernate-core", version = "8.0.0.CR1" }
 hibernate-models-v70 = { group = "org.hibernate.models", name = "hibernate-models", version = "1.0.0" }
 hibernate-models-v80 = { group = "org.hibernate.models", name = "hibernate-models", version = "1.3.4" }
