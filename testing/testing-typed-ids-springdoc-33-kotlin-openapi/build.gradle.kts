@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
-
 plugins {
     id("org.framefork.build.library-internal")
 }
@@ -20,14 +18,4 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test") // Boot 4 moved MockMvc test support into a per-slice module
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-// Spring Boot 4.2 manages a newer Kotlin than the compiler of this build can read, so only the runtime uses that one.
-val kotlinCompilerVersion = extensions.getByType<KotlinJvmProjectExtension>().coreLibrariesVersion
-configurations.named("testCompileClasspath") {
-    resolutionStrategy.eachDependency {
-        if (requested.group == "org.jetbrains.kotlin") {
-            useVersion(kotlinCompilerVersion)
-        }
-    }
 }
