@@ -16,7 +16,7 @@ import org.hibernate.type.descriptor.jdbc.AdjustableJdbcType;
 import org.hibernate.type.descriptor.jdbc.JdbcType;
 import org.hibernate.type.descriptor.jdbc.JdbcTypeIndicators;
 import org.hibernate.type.descriptor.jdbc.VarbinaryJdbcType;
-import org.hibernate.usertype.DynamicParameterizedType;
+import org.hibernate.usertype.ParameterizedType;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -30,8 +30,7 @@ import java.util.Objects;
 import java.util.Properties;
 import java.util.UUID;
 
-@SuppressWarnings("removal") // DynamicParameterizedType usage
-public class ObjectUuidJavaType implements BasicJavaType<ObjectUuid<?>>, DynamicParameterizedType, Serializable
+public class ObjectUuidJavaType implements BasicJavaType<ObjectUuid<?>>, ParameterizedType, Serializable
 {
 
     public static final int UUID_BYTE_LENGTH = 16;

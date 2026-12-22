@@ -11,9 +11,8 @@ import org.hibernate.id.enhanced.DatabaseStructure;
 import org.hibernate.id.enhanced.Optimizer;
 import org.hibernate.id.enhanced.SequenceStyleGenerator;
 import org.hibernate.type.CustomType;
+import org.hibernate.type.StandardBasicTypes;
 import org.hibernate.type.Type;
-import org.hibernate.type.descriptor.java.spi.JavaTypeBasicAdaptor;
-import org.hibernate.type.internal.ImmutableNamedBasicTypeImpl;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
@@ -54,17 +53,14 @@ public class ObjectBigIntIdSequenceStyleGenerator extends SequenceStyleGenerator
     }
 
     /**
-     * Returns the creation context with the id's {@link ObjectBigIntIdType} replaced by a surrogate {@code Long} type with the same JDBC type,
-     * which a plain {@link SequenceStyleGenerator} can be configured against.
+     * Returns the creation context with the id's {@link ObjectBigIntIdType} replaced by Hibernate's own {@code Long} type,
+     * which a plain {@link SequenceStyleGenerator} can be configured against. The generator reads only the Java class of the type.
      */
     public static GeneratorCreationContext surrogateTypeContext(final GeneratorCreationContext creationContext)
     {
-        var objectBigIntIdType = toObjectBigIntIdType(creationContext.getType());
-        var surrogateType = new ImmutableNamedBasicTypeImpl<>(
-            new JavaTypeBasicAdaptor<>(Long.class),
-            objectBigIntIdType.getJdbcType(),
-            "bigint"
-        );
+        toObjectBigIntIdType(creationContext.getType()); // fails for any other id type
+        var basicTypeRegistry = creationContext.getDatabase().getTypeConfiguration().getBasicTypeRegistry();
+        var surrogateType = Objects.requireNonNull(basicTypeRegistry.resolve(StandardBasicTypes.LONG), "the basic type registry has no type for StandardBasicTypes.LONG");
         return new TypeOverrideGeneratorCreationContext(creationContext, surrogateType);
     }
 
