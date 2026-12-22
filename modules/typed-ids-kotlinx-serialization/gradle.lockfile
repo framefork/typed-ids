@@ -15,7 +15,6 @@ com.google.errorprone:error_prone_annotations:2.35.1=apiDependenciesMetadata,com
 com.google.errorprone:error_prone_annotations:2.50.0=annotationProcessor,testAnnotationProcessor
 com.google.errorprone:error_prone_check_api:2.50.0=annotationProcessor,testAnnotationProcessor
 com.google.errorprone:error_prone_core:2.50.0=annotationProcessor,testAnnotationProcessor
-com.google.errorprone:javac:9+181-r4173-1=errorproneJavac
 com.google.googlejavaformat:google-java-format:1.35.0=annotationProcessor,testAnnotationProcessor
 com.google.guava:failureaccess:1.0.3=annotationProcessor,testAnnotationProcessor
 com.google.guava:guava:33.5.0-jre=annotationProcessor,testAnnotationProcessor

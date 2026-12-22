@@ -16,14 +16,7 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test") // Boot 4 moved MockMvc test support into a per-slice module
     testImplementation(platform(libs.testcontainers.bom))
     testImplementation(libs.testcontainers.postgresql)
-    testImplementation("org.testcontainers:jdbc")
+    testImplementation(libs.testcontainers.jdbc)
     testImplementation(libs.postgresql)
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-
-    // Spring Boot 4.x's dependency management bumps org.testcontainers:testcontainers to the 2.x line, while our
-    // testcontainers-bom holds the postgresql/jdbc modules at 1.x — a core-vs-modules split across the testcontainers
-    // 2.0 major boundary. Keep the core artifact on the same 1.x line as the modules.
-    testImplementation("org.testcontainers:testcontainers") {
-        version { strictly(libs.versions.testcontainers.get()) }
-    }
 }

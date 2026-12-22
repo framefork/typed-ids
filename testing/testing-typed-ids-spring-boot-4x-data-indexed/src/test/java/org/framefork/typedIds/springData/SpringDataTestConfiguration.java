@@ -8,9 +8,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
-import org.testcontainers.containers.MySQLContainer;
-import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.containers.wait.strategy.HostPortWaitStrategy;
+import org.testcontainers.mysql.MySQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 @Configuration
 @EnableAutoConfiguration
@@ -30,9 +30,9 @@ public class SpringDataTestConfiguration
     @ConditionalOnProperty(name = "spring.application.name", havingValue = "mysql-test")
     @Bean
     @ServiceConnection
-    public static MySQLContainer<?> mySQLContainer()
+    public static MySQLContainer mySQLContainer()
     {
-        return new MySQLContainer<>("mysql:8.4")
+        return new MySQLContainer("mysql:8.4")
             .withDatabaseName("integration-tests-db")
             .withUsername("sa")
             .withPassword("sa")
@@ -42,9 +42,9 @@ public class SpringDataTestConfiguration
     @ConditionalOnProperty(name = "spring.application.name", havingValue = "postgres-test")
     @Bean
     @ServiceConnection
-    public static PostgreSQLContainer<?> postgreSQLContainer()
+    public static PostgreSQLContainer postgreSQLContainer()
     {
-        return new PostgreSQLContainer<>("postgres:16.4")
+        return new PostgreSQLContainer("postgres:16.4")
             .withDatabaseName("integration-tests-db")
             .withUsername("sa")
             .withPassword("sa")
