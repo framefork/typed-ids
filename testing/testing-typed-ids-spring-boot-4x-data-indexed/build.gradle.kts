@@ -5,7 +5,7 @@ plugins {
 dependencies {
     implementation(project(":typed-ids-hibernate-72"))
 
-    api(platform("org.springframework.boot:spring-boot-dependencies:4.0.9"))
+    api(platform(libs.spring.boot.dependencies.v40))
     api("org.springframework.boot:spring-boot-starter-data-jpa")
 
     annotationProcessor(project(":typed-ids-index-java-classes-processor"))
