@@ -16,7 +16,6 @@ dependencies {
     testImplementation(libs.spring.boot.v401)
     testImplementation(libs.spring.boot.autoconfigure.v401)
     testImplementation(libs.spring.boot.test.v401)
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 project.description = "TypeIds conversion of request parameters, path variables and configuration properties in Spring Framework 7.x and Spring Boot applications"

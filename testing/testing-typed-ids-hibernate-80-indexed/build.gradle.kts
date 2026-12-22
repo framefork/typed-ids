@@ -9,7 +9,6 @@ dependencies {
     testAnnotationProcessor(project(":typed-ids-index-java-classes-processor"))
 
     testImplementation(testFixtures(project(":typed-ids-hibernate-80")))
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     constraints {
         implementation(libs.hibernate.orm.v80)

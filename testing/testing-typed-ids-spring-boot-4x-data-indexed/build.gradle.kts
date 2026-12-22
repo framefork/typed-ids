@@ -17,5 +17,4 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-data-jdbc-test")
     testImplementation("org.springframework.boot:spring-boot-testcontainers")
     testImplementation(libs.testcontainers.junit.jupiter)
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
