@@ -7,5 +7,4 @@ dependencies {
     testImplementation(project(":typed-ids-testing"))
     testImplementation(testFixtures(project(":typed-ids")))
     testImplementation(libs.jackson3.databind.v33)
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

@@ -13,7 +13,6 @@ dependencies {
     compileOnly(libs.jetbrains.annotations)
 
     testImplementation(project(":typed-ids-testing"))
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 project.description = "TypeIds for safer code"

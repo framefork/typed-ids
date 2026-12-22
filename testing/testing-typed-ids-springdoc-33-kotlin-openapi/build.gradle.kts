@@ -17,5 +17,4 @@ dependencies {
     testImplementation(project(":typed-ids-testing"))
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test") // Boot 4 moved MockMvc test support into a per-slice module
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

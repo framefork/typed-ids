@@ -31,7 +31,6 @@ dependencies {
     testImplementation(libs.spring.boot.v401)
     testImplementation(libs.spring.boot.autoconfigure.v401)
     testImplementation(libs.spring.boot.test.v401)
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 project.description = "TypeIds seamless integration with swagger-core 3.x (Jackson 3), and any systems that use it"

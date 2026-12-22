@@ -28,7 +28,6 @@ dependencies {
 
     testImplementation(gradleTestKit())
     testImplementation(libs.assertj.core)
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.test {

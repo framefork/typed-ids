@@ -6,7 +6,6 @@ plugins {
 dependencies {
     testImplementation(project(":typed-ids"))
     testImplementation(libs.assertj.core)
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.processResources {

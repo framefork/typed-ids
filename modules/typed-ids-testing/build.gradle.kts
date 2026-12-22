@@ -3,7 +3,6 @@ plugins {
 }
 
 dependencies {
-    api(libs.junit.jupiter)
     api(libs.assertj.core)
 
     api(libs.uuidGenerator)

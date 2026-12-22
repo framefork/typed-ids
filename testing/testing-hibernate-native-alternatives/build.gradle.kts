@@ -9,5 +9,4 @@ dependencies {
 
     // Only the testing infrastructure, not the actual typed-ids implementations
     testImplementation(testFixtures(project(":typed-ids-hibernate-72")))
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

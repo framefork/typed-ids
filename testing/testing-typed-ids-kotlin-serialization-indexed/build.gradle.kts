@@ -12,5 +12,4 @@ dependencies {
     kapt(project(":typed-ids-index-java-classes-processor"))
 
     testImplementation(project(":typed-ids-testing"))
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

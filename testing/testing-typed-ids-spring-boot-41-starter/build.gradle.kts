@@ -18,5 +18,4 @@ dependencies {
     testImplementation(libs.testcontainers.postgresql)
     testImplementation(libs.testcontainers.jdbc)
     testImplementation(libs.postgresql)
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

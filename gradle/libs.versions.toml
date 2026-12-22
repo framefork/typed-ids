@@ -1,6 +1,5 @@
 [versions]
 errorProne = "2.35.1"
-junit-jupiter = "5.10.3"
 jackson = "2.18.1"
 testcontainers = "2.0.5"
 hibernateOrmTesting = "0.2.0"
@@ -25,7 +24,6 @@ gson = { module = "com.google.code.gson:gson", version = "2.10.1" }
 gson-v2150 = { module = "com.google.code.gson:gson", version = "2.15.0" }
 errorprone-annotations = { group = "com.google.errorprone", name = "error_prone_annotations", version.ref = "errorProne" }
 lombok = { module = "org.projectlombok:lombok", version = "1.18.46" }
-junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
 assertj-core = { module = "org.assertj:assertj-core", version = "3.27.7" }
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
 testcontainers-base = { module = "org.testcontainers:testcontainers" }
