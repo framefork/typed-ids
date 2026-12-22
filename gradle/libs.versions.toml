@@ -70,9 +70,9 @@ starter-floor-boot40-spring = { group = "org.springframework", name = "spring-co
 starter-floor-boot41-hibernate = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.4.1.Final" }
 starter-floor-boot41-jackson = { group = "tools.jackson.core", name = "jackson-databind", version = "3.1.4" }
 starter-floor-boot41-spring = { group = "org.springframework", name = "spring-core", version = "7.0.8" }
-starter-floor-boot42-hibernate = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.4.5.Final" }
-starter-floor-boot42-jackson = { group = "tools.jackson.core", name = "jackson-databind", version = "3.1.5" }
-starter-floor-boot42-spring = { group = "org.springframework", name = "spring-core", version = "7.1.0-M1" }
+starter-floor-boot42-hibernate = { group = "org.hibernate.orm", name = "hibernate-core", version = "7.4.15.Final" }
+starter-floor-boot42-jackson = { group = "tools.jackson.core", name = "jackson-databind", version = "3.1.8" }
+starter-floor-boot42-spring = { group = "org.springframework", name = "spring-core", version = "7.1.0" }
 
 [plugins]
 spring-boot-v40 = { id = "org.springframework.boot", version.ref = "springBoot40" }

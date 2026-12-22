@@ -1,12 +1,12 @@
 # Spring Boot → Hibernate / Jackson compatibility matrix (typed-ids starter boundaries)
 
-> Research doc deriving the version boundaries for versioned `typed-ids-spring-boot-NN` starter artifacts. Compiled 2026-07-05, re-checked 2026-11-14 (new rows 4.0.8, 4.0.9, 4.1.1, 4.1.2 and the pre-releases 4.2.0-M1 … 4.2.0-RC2).
+> Research doc deriving the version boundaries for versioned `typed-ids-spring-boot-NN` starter artifacts. Compiled 2026-07-05, re-checked 2026-11-14 (new rows 4.0.8, 4.0.9, 4.1.1, 4.1.2 and the pre-releases 4.2.0-M1 … 4.2.0-RC2). 4.2.0 GA added 2026-12-21; the later patches 4.0.10+, 4.1.3+ and 4.2.1+ are not listed.
 > Decided 2026-11-14: one starter per Boot minor (`typed-ids-spring-boot-30` … `-35`, `-40`, `-41`, `-42`), each pinning the floors its minor's first release manages. The blocks below are where the Hibernate module or Jackson flavor switches; the starters split further, per minor, inside a block. See §5.
 > The question: at which Spring Boot versions does upgrading Boot **force** a consumer to switch their `typed-ids-hibernate-NN` module or their Jackson flavor? Those forced switches are the natural starter boundaries. Legacy support target: Spring Boot **3.0.x** onwards.
 > Sources read:
-> - `github.com/spring-projects/spring-boot` git tags — every GA tag `v3.0.0` … `v4.1.2` (all `-M*`/`-RC*` skipped, except the 4.2.0 pre-releases, which are listed because 4.2.0 GA is not tagged yet; they are marked *(pre)* and do not count as boundaries). Managed versions read directly from the platform BOM at each tag: `spring-boot-project/spring-boot-dependencies/build.gradle` on the 3.x lines, `platform/spring-boot-dependencies/build.gradle` on the 4.x lines (the BOM moved out of `spring-boot-project/` as part of Boot 4's modularization). Where the BOM declares a version as a `${…}` placeholder (Spring Framework from 3.0.7; Jackson from 3.0.12) the concrete value is resolved from root `gradle.properties` at the same tag. Release dates are tag commit dates (`git log -1 --format=%cs`).
+> - `github.com/spring-projects/spring-boot` git tags — every GA tag `v3.0.0` … `v4.1.2`, and `v4.2.0` (all `-M*`/`-RC*` skipped, except the 4.2.0 pre-releases; they are marked *(pre)* and do not count as boundaries). Managed versions read directly from the platform BOM at each tag: `spring-boot-project/spring-boot-dependencies/build.gradle` on the 3.x lines, `platform/spring-boot-dependencies/build.gradle` on the 4.x lines (the BOM moved out of `spring-boot-project/` as part of Boot 4's modularization). Where the BOM declares a version as a `${…}` placeholder (Spring Framework from 3.0.7; Jackson from 3.0.12) the concrete value is resolved from root `gradle.properties` at the same tag. Release dates are tag commit dates (`git log -1 --format=%cs`).
 > - typed-ids module ranges from `docs/changelog-hibernate.md` / `docs/changelog-jackson.md` and the restructuring proposal (`docs/restructuring-proposal.md`).
-> Every version below is read from the BOM at the tag — none from memory. Spot-checks pass: `3.5.8` → Hibernate `6.6.36` / Jackson `2.19.4`; `4.0.0` → `7.1.8` / `3.0.2`; `4.0.1` → `7.2.0`; `4.1.0` → `7.4.1` / `3.1.4`. The 2026-11-14 rows are read the same way from the BOM at each tag.
+> Every version below is read from the BOM at the tag — none from memory. Spot-checks pass: `3.5.8` → Hibernate `6.6.36` / Jackson `2.19.4`; `4.0.0` → `7.1.8` / `3.0.2`; `4.0.1` → `7.2.0`; `4.1.0` → `7.4.1` / `3.1.4`. The 2026-11-14 rows are read the same way from the BOM at each tag. The 4.2.0 row is read from the `spring-boot-dependencies` POM on Maven Central.
 
 ## typed-ids module overlay (the axes we switch on)
 
@@ -23,12 +23,12 @@ The minimal set of contiguous Boot ranges within which **(required hibernate mod
 | **B** | **3.1.0 – 3.1.12** | `typed-ids-hibernate-62` | `typed-ids-jackson2` | Hibernate 6.2.x, Jackson 2.15.x |
 | **C** | **3.2.0 – 3.5.16** | `typed-ids-hibernate-63` | `typed-ids-jackson2` | Hibernate 6.3 → 6.6, Jackson 2.15 → 2.21 |
 | **D** | **4.0.0 only** | `typed-ids-hibernate-70` | `typed-ids-jackson3` | Hibernate 7.1.8, Jackson 3.0.2 |
-| **E** | **4.0.1 – 4.1.2** (and the 4.2.0 pre-releases) | `typed-ids-hibernate-72` | `typed-ids-jackson3` | Hibernate 7.2.0 → 7.4.13 (7.4.14 on 4.2.0-RC2), Jackson 3.0.3 → 3.1.7 (3.1.8 on 4.2.0-RC2) |
+| **E** | **4.0.1 – 4.2.0** | `typed-ids-hibernate-72` | `typed-ids-jackson3` | Hibernate 7.2.0 → 7.4.15, Jackson 3.0.3 → 3.1.8 |
 
 Five blocks. The three "dangerous" facts baked into this set:
 
 1. **Block C spans four Boot minor lines (3.2 → 3.5)** with no forced switch: Hibernate walks 6.3 → 6.4 → 6.5 → 6.6 entirely inside the `-63` module's range, and Jackson stays on the 2.x flavor the whole way. The modules allow one starter for "Spring Boot 3.2 through 3.5", but the floors move per minor, so the starters are `typed-ids-spring-boot-32` … `-35`, all pulling `-63` (decided 2026-11-14).
-2. **Block D is a single Boot patch (4.0.0 alone).** Boot 4.0.0 pins Hibernate 7.1.8 (`-70`); the very next patch, 4.0.1, moves to 7.2.0 (`-72`). This is the **only mid-patch-line module crossing in the entire 3.0 → 4.1.2 history** (still true at the 2026-11-14 re-check, including the 4.2.0 pre-releases) — see §3.
+2. **Block D is a single Boot patch (4.0.0 alone).** Boot 4.0.0 pins Hibernate 7.1.8 (`-70`); the very next patch, 4.0.1, moves to 7.2.0 (`-72`). This is the **only mid-patch-line module crossing in the entire 3.0 → 4.2.0 history** — see §3.
 3. **The Jackson 2 → 3 flip and the 6.6 → 7.1 (`-63` → `-70`) Hibernate jump happen at the exact same tag: 4.0.0.** So the Boot-3 → Boot-4 boundary switches both axes at once; there is no Boot version that needs `jackson3` with a Hibernate-6 module, or vice-versa.
 
 ## 2. Full matrix — one row per Boot minor line
@@ -45,14 +45,14 @@ Hibernate/Jackson/Spring-Framework values are the managed versions in Boot's pla
 | **3.5.x** | 3.5.0 – 3.5.16 | 6.6.15 → 6.6.53 | 2.19.0 → 2.21.4 | — | 6.2.7 → 6.2.19 | `-63` | `jackson2` | `typed-ids-spring-boot-35` |
 | **4.0.x** | 4.0.0 – 4.0.9 | **7.1.8 → 7.2.25** | 3.0.2 → 3.1.7 | 2.20.1 → 2.21.7 | 7.0.1 → 7.0.10 | **`-70` (4.0.0) → `-72` (4.0.1+)** | `jackson3` | none for 4.0.0; `typed-ids-spring-boot-40` from 4.0.1 |
 | **4.1.x** | 4.1.0 – 4.1.2 | 7.4.1 → 7.4.13 | 3.1.4 → 3.1.7 | 2.21.4 → 2.21.7 | 7.0.8 → 7.0.10 | `-72` (extended range) | `jackson3` | `typed-ids-spring-boot-41` |
-| 4.2.x *(pre)* | 4.2.0-M1 – 4.2.0-RC2 (no GA yet) | 7.4.5 → 7.4.14 | 3.1.5 → 3.1.8 | 2.21.5 → 2.21.8 | 7.1.0-M1 → 7.1.0-RC2 | `-72` (by managed versions) | `jackson3` | `typed-ids-spring-boot-42` (unpublished until 4.2.0 GA) |
+| **4.2.x** | 4.2.0 | 7.4.15 | 3.1.8 | 2.21.8 | 7.1.0 | `-72` (extended range) | `jackson3` | `typed-ids-spring-boot-42` |
 
 Notes on line internals (full per-patch data in the appendix):
 - The **3.5.x line starts on an earlier Hibernate than the 3.4.x line ends** (3.5.0 = 6.6.15 vs 3.4.13 = 6.6.39) because the two lines were branched and patched in parallel; both stay entirely inside 6.6 → `-63`, so it is not a boundary event.
 - Boot **4.0.x is not a fixed Hibernate**: it slides across a Hibernate *minor* boundary mid-line (7.1 → 7.2), the one row where the "typed-ids-hibernate" cell is not a single value. This is the load-bearing case in §3 and §5.
 - Boot **4.1.0** lands on Hibernate 7.4.1 — inside the `-72` module only under the planned 7.3/7.4 range extension (`docs/changelog-hibernate.md`). Boot never managed a 7.3 (it jumps 7.2.19 → 7.4.1).
 - **Boot 3.5.x had no OSS release after 3.5.16 (2026-06-25)** and no commits on its branch since; Spring Data 2025.0 OSS support ended in May 2026. Block C therefore ends at 3.5.16. The official Boot 3.5 end-of-life date was not confirmed (the web search was blocked).
-- **The 2026-11-14 rows add no boundary.** 4.0.8/4.0.9 stay on Hibernate 7.2 and 4.1.1/4.1.2 on 7.4, so every new row maps to `-72` + `jackson3`: 4.0.8/4.0.9 to `typed-ids-spring-boot-40`, 4.1.1/4.1.2 to `typed-ids-spring-boot-41`. The 4.2.0 pre-releases manage Hibernate 7.4, Jackson 3.1, Spring Framework 7.1 and Spring Data 2026.1 on Java 17, so 4.2 needs no new Hibernate module or Jackson flavor by its managed versions, only its own starter `typed-ids-spring-boot-42`. Confirm it once 4.2.0 GA is tagged.
+- **The 2026-11-14 rows add no boundary.** 4.0.8/4.0.9 stay on Hibernate 7.2 and 4.1.1/4.1.2 on 7.4, so every new row maps to `-72` + `jackson3`: 4.0.8/4.0.9 to `typed-ids-spring-boot-40`, 4.1.1/4.1.2 to `typed-ids-spring-boot-41`. Boot 4.2.0 manages Hibernate 7.4, Jackson 3.1, Spring Framework 7.1 and Spring Data 2026.1 on Java 17, so 4.2 needs no new Hibernate module or Jackson flavor, only its own starter `typed-ids-spring-boot-42`.
 
 ## 3. Boundary crossings (every forced module switch)
 
@@ -82,7 +82,7 @@ These move Hibernate but stay inside one module's range, so they are safe — no
 - **4.0.1 → 4.0.9:** Hibernate 7.2.0 → 7.2.25, all inside `-72`.
 - **4.0.7 → 4.1.0:** Hibernate 7.2.19 → 7.4.1 — a Hibernate *minor* jump (7.2 → 7.4) but **not** a typed-ids crossing, since `-72`'s planned range covers 7.4.
 - **4.1.0 → 4.1.2:** Hibernate 7.4.1 → 7.4.13, all inside `-72`.
-- **4.1.x → 4.2.0 pre-releases:** Hibernate stays on 7.4 (7.4.5 → 7.4.14), inside `-72`.
+- **4.1.2 → 4.2.0:** Hibernate 7.4.13 → 7.4.15, inside `-72`.
 
 ## 4. Jackson 2 → 3 boundary
 
@@ -112,10 +112,9 @@ Each floor is the higher of what the minor's first release manages and what the 
 | none | 4.0.0 | D | — | — | — | — | — |
 | `typed-ids-spring-boot-40` | 4.0.1 – 4.0.x | E | `-72` | 7.2.0 / 3.0.3 / 7.0.2 | `jackson3` | `openapi-swagger2` + `openapi-swagger3` | `spring-7` |
 | `typed-ids-spring-boot-41` | 4.1.x | E | `-72` | 7.4.1 / 3.1.4 / 7.0.8 | `jackson3` | `openapi-swagger2` + `openapi-swagger3` | `spring-7` |
-| `typed-ids-spring-boot-42` | 4.2.x | E | `-72` | 7.4.5 / 3.1.5 / 7.1.0-M1 (from 4.2.0-M1) | `jackson3` | `openapi-swagger2` + `openapi-swagger3` | `spring-7` |
+| `typed-ids-spring-boot-42` | 4.2.x | E | `-72` | 7.4.15 / 3.1.8 / 7.1.0 | `jackson3` | `openapi-swagger2` + `openapi-swagger3` | `spring-7` |
 
-- PR #31 adds only `-30`, `-31`, `-32` and `-40`, with `-32` declaring 3.2–3.5 and `-40` declaring 4.0.1–4.1.x. The others and the narrowed ranges follow in a separate PR before 0.12.0, so 0.12.0 ships every starter above (`-42` unpublished until Boot 4.2.0 GA).
-- `typed-ids-spring-boot-42` is in the repo, tested against 4.2.0-RC2, and stays unpublished (`org.framefork.build.library-internal`) until Boot 4.2.0 GA.
+- PR #31 adds only `-30`, `-31`, `-32` and `-40`, with `-32` declaring 3.2–3.5 and `-40` declaring 4.0.1–4.1.x. The others and the narrowed ranges follow in a separate PR before 0.12.0, so 0.12.0 ships every starter above except `-42`, which is published from 1.0.0 on.
 - The converter modules `typed-ids-spring-6` / `typed-ids-spring-7` come with the PR #22 follow-up; the starters stay code-free and `api`-depend on them.
 - On Boot 4 the starters pull both OpenAPI modules with swagger-core `compileOnly`, and the app's springdoc decides which auto-config activates (swagger-core 2.2.x up to springdoc 3.2.0, swagger-core 3.0 from springdoc 3.2.1).
 - 1.0.0 supports Boot 4 only: it drops `-30` … `-35` and keeps `-40`, `-41`, `-42`.
@@ -140,11 +139,11 @@ Key observations and edge cases, as surfaced in 2026-07 (decisions marked):
 4. *(Decided 2026-11-14: one starter per Boot minor; the floors differ per minor even where the pulled modules are identical.)* **Starter granularity vs Boot minors:** block C intentionally spans four Boot minor lines (3.2–3.5). Is one starter declaring "Boot 3.2–3.5" acceptable, or is per-Boot-minor starter naming preferred for discoverability even though the pulled modules are identical?
 5. *(Partly decided 2026-11-14: Boot 4 starters pull `jackson3`; `typed-ids-jackson2` stays available, also in 1.0.0, for apps on the stop-gap.)* **Jackson-2-under-Boot-4 stop-gap:** do we care to support a consumer running `spring.jackson.use-jackson2-defaults` on Boot 4 (Jackson-2 management retained through 4.1.0) with a `jackson2`-flavored variant, or is `jackson3` the only supported Boot-4 flavor?
 
-## Appendix — full per-patch data (all GA tags v3.0.0 … v4.1.2, plus the 4.2.0 pre-releases)
+## Appendix — full per-patch data (all GA tags v3.0.0 … v4.1.2, 4.2.0 and its pre-releases)
 
-Managed versions from the platform BOM at each tag; `J2 mgmt` = `jackson2Version` (Boot 4 only). Read via `git show <tag>:<bom-path>` + `gradle.properties` resolution. Rows marked *(pre)* are milestones and release candidates, listed only because 4.2.0 GA is not tagged yet.
+Managed versions from the platform BOM at each tag; `J2 mgmt` = `jackson2Version` (Boot 4 only). Read via `git show <tag>:<bom-path>` + `gradle.properties` resolution. Rows marked *(pre)* are milestones and release candidates.
 
-Spring Data BOM and Gson for the 2026-11-14 rows (the table has no columns for them): 4.0.8 → Data 2025.1.7, 4.0.9 → 2025.1.8, 4.1.1 → 2026.0.1, 4.1.2 → 2026.0.2, 4.2.0-M1 → 2026.1.0-M1, -M2 → 2026.1.0-M2, -RC1 and -RC2 → 2026.1.0-RC1. Gson is 2.13.2 on 4.0.x/4.1.x and 2.14.0 on the 4.2 pre-releases.
+Spring Data BOM and Gson for the 2026-11-14 rows (the table has no columns for them): 4.0.8 → Data 2025.1.7, 4.0.9 → 2025.1.8, 4.1.1 → 2026.0.1, 4.1.2 → 2026.0.2, 4.2.0-M1 → 2026.1.0-M1, -M2 → 2026.1.0-M2, -RC1 and -RC2 → 2026.1.0-RC1. 4.2.0, added 2026-12-21, → 2026.1.0. Gson is 2.13.2 on 4.0.x/4.1.x and 2.14.0 on 4.2.
 
 | Boot | Hibernate | Jackson | J2 mgmt | Spring Fw | Released |
 |---|---|---|---|---|---|
@@ -250,3 +249,4 @@ Spring Data BOM and Gson for the 2026-11-14 rows (the table has no columns for t
 | 4.2.0-M2 *(pre)* | 7.4.9.Final | 3.1.6 | 2.21.6 | 7.1.0-M2 | 2026-09-22 |
 | 4.2.0-RC1 *(pre)* | 7.4.13.Final | 3.1.7 | 2.21.7 | 7.1.0-RC1 | 2026-10-18 |
 | 4.2.0-RC2 *(pre)* | 7.4.14.Final | 3.1.8 | 2.21.8 | 7.1.0-RC2 | 2026-11-05 |
+| 4.2.0 | 7.4.15.Final | 3.1.8 | 2.21.8 | 7.1.0 | 2026-11-15 |
