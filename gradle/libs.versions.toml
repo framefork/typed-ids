@@ -76,3 +76,5 @@ starter-floor-boot42-spring = { group = "org.springframework", name = "spring-co
 
 [plugins]
 spring-boot-v40 = { id = "org.springframework.boot", version.ref = "springBoot40" }
+spring-boot-v41 = { id = "org.springframework.boot", version.ref = "springBoot41" }
+spring-boot-v42 = { id = "org.springframework.boot", version.ref = "springBoot42" }

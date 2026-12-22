@@ -470,13 +470,13 @@ Pick the artifact matching the swagger-core line your application uses:
 | swagger-core                                                     | Typical stack                                            | Artifact                                                                                                                       |
 |------------------------------------------------------------------|----------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
 | 2.x (`io.swagger.core.v3:swagger-core-jakarta`, Jackson 2)       | SpringDoc 3.0.x – 3.2.0                                  | [org.framefork:typed-ids-openapi-swagger2](https://central.sonatype.com/artifact/org.framefork/typed-ids-openapi-swagger2) |
-| 3.x (`io.swagger.core.v3:swagger-core`, Jackson 3, Java 17)      | plain swagger-core 3.x; see below for SpringDoc         | [org.framefork:typed-ids-openapi-swagger3](https://central.sonatype.com/artifact/org.framefork/typed-ids-openapi-swagger3) |
+| 3.x (`io.swagger.core.v3:swagger-core`, Jackson 3, Java 17)      | SpringDoc 3.2.1 and newer                                | [org.framefork:typed-ids-openapi-swagger3](https://central.sonatype.com/artifact/org.framefork/typed-ids-openapi-swagger3) |
 
 Each covers both plain swagger-core usage and SpringDoc-under-Spring-Boot. Neither brings swagger-core itself, they use the one your application has:
 SpringDoc brings it, and without SpringDoc you declare swagger-core yourself. Each artifact's converter and auto-config act only when the swagger-core
 on the classpath is their own line, so both can sit on one classpath; the Spring Boot 4 starters pull both and your SpringDoc version decides which one works.
 The `swagger3` artifact uses its own packages (`org.framefork.typedIds.swagger3`), the class names are the same.
-SpringDoc's Boot 4 line switches to swagger-core 3.x starting with SpringDoc 3.2.1, which is unreleased at the time of writing; every released SpringDoc uses swagger-core 2.x.
+SpringDoc 3.2.1, built on Spring Boot 4.2, is the first SpringDoc on swagger-core 3.x; it also runs on Spring Boot 4.1. If you import the Spring Boot BOM with a plain Gradle `platform()`, SpringDoc 3.2.1 and newer raise parts of an older Spring Boot to 4.2; `enforcedPlatform()` or the Spring Boot dependency management plugin keep your version.
 
 Each artifact provides a `TypedIdsModelConverter`, which swagger-core picks up automatically,
 because it's exposed via the standard `java.util.ServiceLoader` mechanism. This works with zero Spring on the classpath.
@@ -491,7 +491,7 @@ consumers are unaffected.
 
 Providing a non-jakarta variant would be straightforward, but given that javax has been deprecated for a long time, I decided to not bother with it.
 
-You may want to check the working example in [testing/testing-typed-ids-springdoc-3x-openapi](https://github.com/framefork/typed-ids/tree/master/testing/testing-typed-ids-springdoc-3x-openapi),
+You may want to check the working example in [testing/testing-typed-ids-springdoc-33-openapi](https://github.com/framefork/typed-ids/tree/master/testing/testing-typed-ids-springdoc-33-openapi),
 with a recent Spring Boot version, and also with a working OpenApi spec generation, and TypeScript client generation.
 
 ## More examples
