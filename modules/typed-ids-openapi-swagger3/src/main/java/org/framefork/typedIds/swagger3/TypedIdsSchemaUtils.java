@@ -1,6 +1,7 @@
 package org.framefork.typedIds.swagger3;
 
 import io.swagger.v3.core.converter.AnnotatedType;
+import io.swagger.v3.core.converter.ModelConverter;
 import io.swagger.v3.core.converter.ModelConverterContext;
 import io.swagger.v3.core.converter.ModelConverterContextImpl;
 import io.swagger.v3.core.converter.ModelConverters;
@@ -16,7 +17,11 @@ import tools.jackson.databind.JavaType;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
@@ -26,6 +31,8 @@ public final class TypedIdsSchemaUtils
 {
 
     public static final int UUID_LENGTH = 36;
+
+    private static final String NULL_TYPE = "null";
 
     private final static ConcurrentHashMap<Class<?>, Schema> DEFAULT_SCHEMAS = new ConcurrentHashMap<>();
 
@@ -63,6 +70,45 @@ public final class TypedIdsSchemaUtils
             .format("int64");
 
         return applyDefaultSchema(result, getDefaultSchema(rawClass));
+    }
+
+    /**
+     * Makes the schema of a typed id nullable where swagger-core would make the schema of a {@link UUID} or {@link Long} in the same place nullable.
+     * <p>
+     * swagger-core decides that inside its {@link io.swagger.v3.core.jackson.ModelResolver}, which never sees a typed id, and which writes nullability differently
+     * for OpenAPI 3.0 and 3.1. So this resolves the raw type with the same annotations and copies the nullability from the result.
+     */
+    static void applyNullability(final Schema result, final Class<?> rawClass, final AnnotatedType type, final ModelConverterContext context)
+    {
+        var annotations = type.getCtxAnnotations();
+        if (annotations == null || annotations.length == 0) {
+            return;
+        }
+
+        // a context of its own, because @Schema(implementation = ...) could otherwise add models to the document
+        var rawTypeSchema = new ModelConverterContextImpl(withoutTypedIds(context.getConverters())).resolve(
+            new AnnotatedType()
+                .type(rawTypeOf(rawClass))
+                .ctxAnnotations(annotations)
+                .schemaProperty(type.isSchemaProperty())
+                .skipSchemaName(true)
+        );
+        if (rawTypeSchema == null) {
+            return;
+        }
+
+        if (rawTypeSchema.getNullable() != null) {
+            result.setNullable(rawTypeSchema.getNullable());
+        }
+        if (rawTypeSchema.getTypes() != null && rawTypeSchema.getTypes().contains(NULL_TYPE)) {
+            result.addType(result.getType());
+            result.addType(NULL_TYPE);
+        }
+    }
+
+    private static Class<?> rawTypeOf(final Class<?> rawClass)
+    {
+        return ObjectUuid.class.isAssignableFrom(rawClass) ? UUID.class : Long.class;
     }
 
     private static Schema applyDefaultSchema(final Schema result, final Schema defaultSchema)
@@ -129,10 +175,18 @@ public final class TypedIdsSchemaUtils
 
     private static ModelConverterContext getModelConverterContext()
     {
-        var converters = ModelConverters.getInstance().getConverters().stream()
-            .filter(converter -> !(converter instanceof TypedIdsModelConverter))
-            .toList();
-        return new ModelConverterContextImpl(converters);
+        return new ModelConverterContextImpl(withoutTypedIds(ModelConverters.getInstance().getConverters().iterator()));
+    }
+
+    private static List<ModelConverter> withoutTypedIds(final Iterator<ModelConverter> converters)
+    {
+        var result = new ArrayList<ModelConverter>();
+        converters.forEachRemaining(converter -> {
+            if (!(converter instanceof TypedIdsModelConverter)) {
+                result.add(converter);
+            }
+        });
+        return result;
     }
 
     /**

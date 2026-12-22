@@ -54,6 +54,7 @@ public class TypedIdsModelConverter implements ModelConverter
                 return schemaRef;
 
             } else {
+                TypedIdsSchemaUtils.applyNullability(schema, rawClass, type, context);
                 return schema.name(null);
             }
         }
