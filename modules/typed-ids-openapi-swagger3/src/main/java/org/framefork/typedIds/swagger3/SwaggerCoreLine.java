@@ -16,10 +16,19 @@ public final class SwaggerCoreLine
 {
 
     static final String JSON_CLASS_NAME = "io.swagger.v3.core.util.Json";
+    static final String JACKSON2_OBJECT_MAPPER = "com.fasterxml.jackson.databind.ObjectMapper";
     static final String JACKSON3_OBJECT_MAPPER = "tools.jackson.databind.ObjectMapper";
 
     private SwaggerCoreLine()
     {
+    }
+
+    /**
+     * Whether swagger-core 2.x is visible to the given class loader; {@code false} when no swagger-core is.
+     */
+    public static boolean isSwaggerCore2(@Nullable final ClassLoader classLoader)
+    {
+        return JACKSON2_OBJECT_MAPPER.equals(jsonMapperTypeName(classLoader));
     }
 
     /**

@@ -51,12 +51,12 @@ That line receives bug fixes but no new features. Its README lists the artifacts
 | Jackson auto-registration via `ServiceLoader` (bundled in core)      | `org.framefork:typed-ids-jackson2` — **without it the Jackson module is no longer on the classpath and auto-registration stops working**                 |
 | the Gson type adapters (bundled in core)                             | `org.framefork:typed-ids-gson`                                                                                                                           |
 | the Kotlin Serialization support (bundled in core)                   | `org.framefork:typed-ids-kotlinx-serialization`                                                                                                          |
-| `org.framefork:typed-ids-openapi-swagger-jakarta`                    | `org.framefork:typed-ids-openapi-swagger2` (renamed; same packages and classes), or `org.framefork:typed-ids-openapi-swagger3` once you are on swagger-core 3.x — neither brings swagger-core any more, so declare it yourself unless SpringDoc brings it |
-| `org.framefork:typed-ids-openapi-springdoc`                          | `org.framefork:typed-ids-openapi-swagger2`, or `org.framefork:typed-ids-openapi-swagger3` on swagger-core 3.x (the Spring Boot auto-config is now folded into them) — the `typed-ids-openapi-springdoc` artifact is gone; it brought SpringDoc transitively, so also declare your SpringDoc starter yourself |
+| `org.framefork:typed-ids-openapi-swagger-jakarta`                    | `org.framefork:typed-ids-openapi-swagger2` (renamed; same packages and classes; exists only in 0.12.x), or `org.framefork:typed-ids-openapi-swagger3` on swagger-core 3.x, which is the only one in 1.x and needs SpringDoc 3.2.1 or newer — neither brings swagger-core any more, so declare it yourself unless SpringDoc brings it |
+| `org.framefork:typed-ids-openapi-springdoc`                          | `org.framefork:typed-ids-openapi-swagger2` (exists only in 0.12.x), or `org.framefork:typed-ids-openapi-swagger3` on swagger-core 3.x, the only one in 1.x (the Spring Boot auto-config is now folded into them) — the `typed-ids-openapi-springdoc` artifact is gone; it brought SpringDoc transitively, so also declare your SpringDoc starter yourself |
 
 ### Spring Boot starters
 
-If you are on Spring Boot, you can skip picking the individual Hibernate / Jackson / OpenAPI artifacts and depend on a single per-minor starter that aggregates the right ones (the Hibernate module, `typed-ids-jackson3`, the Spring converters `typed-ids-spring-7`, and both `typed-ids-openapi-swagger2` and `typed-ids-openapi-swagger3`) for your Boot version:
+If you are on Spring Boot, you can skip picking the individual Hibernate / Jackson / OpenAPI artifacts and depend on a single per-minor starter that aggregates the right ones (the Hibernate module, `typed-ids-jackson3`, the Spring converters `typed-ids-spring-7`, and `typed-ids-openapi-swagger3`) for your Boot version:
 
 | Spring Boot range | Starter                                                                                                                             | Hibernate module         | Hibernate floor | Jackson |
 |-------------------|-------------------------------------------------------------------------------------------------------------------------------------|--------------------------|-----------------|---------|
@@ -471,28 +471,33 @@ A numeric configuration value, such as `app.item-id: 42` in YAML, does not bind 
 
 This library provides support for OpenAPI schema generation, so that you don't have to annotate the types with `@Schema` manually (you still can, if you want to).
 
-Pick the artifact matching the swagger-core line your application uses:
+Add [org.framefork:typed-ids-openapi-swagger3](https://central.sonatype.com/artifact/org.framefork/typed-ids-openapi-swagger3). The Spring Boot starters already include it.
+It covers both plain swagger-core usage and SpringDoc under Spring Boot, and it needs swagger-core 3.x (`io.swagger.core.v3:swagger-core`, built on Jackson 3):
 
-| swagger-core                                                     | Typical stack                                            | Artifact                                                                                                                       |
-|------------------------------------------------------------------|----------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| 2.x (`io.swagger.core.v3:swagger-core-jakarta`, Jackson 2)       | SpringDoc 3.0.x – 3.2.0                                  | [org.framefork:typed-ids-openapi-swagger2](https://central.sonatype.com/artifact/org.framefork/typed-ids-openapi-swagger2) |
-| 3.x (`io.swagger.core.v3:swagger-core`, Jackson 3, Java 17)      | SpringDoc 3.2.1 and newer                                | [org.framefork:typed-ids-openapi-swagger3](https://central.sonatype.com/artifact/org.framefork/typed-ids-openapi-swagger3) |
+- With SpringDoc, use 3.2.1 or newer; 3.3.0 is recommended. Kotlin applications on Spring Boot 4.0 and 4.1 need 3.3.0, because Kotlin 2.2 [cannot compile against SpringDoc 3.2.1](https://github.com/springdoc/springdoc-openapi/issues/3458).
+- Without SpringDoc, declare swagger-core yourself. The artifact does not bring it, it uses the one your application has.
 
-Each covers both plain swagger-core usage and SpringDoc-under-Spring-Boot. Neither brings swagger-core itself, they use the one your application has:
-SpringDoc brings it, and without SpringDoc you declare swagger-core yourself. Each artifact's converter and auto-config act only when the swagger-core
-on the classpath is their own line, so both can sit on one classpath; the Spring Boot 4 starters pull both and your SpringDoc version decides which one works.
-The `swagger3` artifact uses its own packages (`org.framefork.typedIds.swagger3`), the class names are the same.
+On swagger-core 2.x (`io.swagger.core.v3:swagger-core-jakarta`, which SpringDoc 3.0.x – 3.2.0 bring) the application starts, but typed ids are not documented as UUIDs and integers.
+The library logs a warning about it, under Spring Boot at startup, otherwise when swagger-core loads its converters.
+If you stay on SpringDoc 3.2.0 or older, stay on typed-ids 0.12.x, which has `typed-ids-openapi-swagger2`.
+
+An application that has swagger-core 2.x for another reason, for example through swagger-parser, gets the same warning.
+To turn it off, set the log level of `org.framefork.typedIds.swagger3.SwaggerCore2Warning` to `ERROR`, or exclude `typed-ids-openapi-swagger3` from the starter.
+
 SpringDoc 3.2.1, built on Spring Boot 4.2, is the first SpringDoc on swagger-core 3.x; it also runs on Spring Boot 4.1. If you import the Spring Boot BOM with a plain Gradle `platform()`, SpringDoc 3.2.1 and newer raise parts of an older Spring Boot to 4.2; `enforcedPlatform()` or the Spring Boot dependency management plugin keep your version.
 
-Each artifact provides a `TypedIdsModelConverter`, which swagger-core picks up automatically,
+SpringDoc's own [compatibility matrix](https://springdoc.org/faq.html#_what_is_the_compatibility_matrix_of_springdoc_openapi_with_spring_boot) lists only 3.0.x for Spring Boot 4.0 and 3.1.x – 3.2.x for 4.1.
+SpringDoc 3.2.1 and newer on Spring Boot 4.0, and 3.3.0 on 4.1, are therefore outside it. The tests of this library run SpringDoc 3.2.1 on Spring Boot 4.1 and 3.3.0 on 4.2.
+
+The artifact provides a `TypedIdsModelConverter`, which swagger-core picks up automatically,
 because it's exposed via the standard `java.util.ServiceLoader` mechanism. This works with zero Spring on the classpath.
 
 There is a single configurable property - `idsAsRef`, which is the equivalent of `enumsAsRef` in the standard Swagger v3 implementation.
-You can override it via `TypedIdsModelConverter.idsAsRef` (of the artifact you use), or using a system property `framefork.typed-ids.openapi.as-ref`.
+You can override it via `TypedIdsModelConverter.idsAsRef`, or using a system property `framefork.typed-ids.openapi.as-ref`.
 
-Under Spring Boot, each artifact additionally ships a dormant `@AutoConfiguration` that registers its converter as a Spring bean and binds
+Under Spring Boot, the artifact additionally ships a dormant `@AutoConfiguration` that registers the converter as a Spring bean and binds
 the `framefork.typed-ids.openapi.as-ref` property through the standard Spring configuration (config/ENV/etc.) - so with SpringDoc you shouldn't
-configure the converter explicitly. The auto-config only activates under Spring Boot and only on its own swagger-core line; non-Spring
+configure the converter explicitly. The auto-config only activates under Spring Boot and only on swagger-core 3.x; non-Spring
 consumers are unaffected.
 
 Providing a non-jakarta variant would be straightforward, but given that javax has been deprecated for a long time, I decided to not bother with it.
