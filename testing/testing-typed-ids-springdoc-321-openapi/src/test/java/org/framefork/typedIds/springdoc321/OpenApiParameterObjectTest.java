@@ -55,12 +55,12 @@ class OpenApiParameterObjectTest
 
         var uuidId = parameter(parameters, "uuidId");
         assertThat(uuidId.path("in").asString()).isEqualTo("query");
-        assertThat(uuidId.path("schema").path("type").asString()).isEqualTo("string");
+        assertThat(types(uuidId.path("schema"))).containsExactlyInAnyOrder("string", "null");
         assertThat(uuidId.path("schema").path("format").asString()).isEqualTo("uuid");
 
         var bigIntId = parameter(parameters, "bigIntId");
         assertThat(bigIntId.path("in").asString()).isEqualTo("query");
-        assertThat(bigIntId.path("schema").path("type").asString()).isEqualTo("integer");
+        assertThat(types(bigIntId.path("schema"))).containsExactlyInAnyOrder("integer", "null");
         assertThat(bigIntId.path("schema").path("format").asString()).isEqualTo("int64");
 
         var bigIntIds = parameter(parameters, "bigIntIds");
@@ -70,12 +70,8 @@ class OpenApiParameterObjectTest
         assertThat(bigIntIds.path("schema").path("items").path("format").asString()).isEqualTo("int64");
     }
 
-    /**
-     * swagger-core marks the types it resolves itself as nullable when the field has a {@code @Nullable} annotation. {@code TypedIdsModelConverter} does not
-     * look at the annotations of the field, so a nullable typed id is documented like a non-null one. The parameter stays optional either way.
-     */
     @Test
-    public void nullableTypedIdFieldsAreNotDocumentedAsNullable() throws Exception
+    public void nullableTypedIdFieldsAreDocumentedAsNullable() throws Exception
     {
         var openApiFullRaw = mockMvc.perform(get("/api-docs"))
             .andReturn()
@@ -84,8 +80,8 @@ class OpenApiParameterObjectTest
         var parameters = jsonMapper.readTree(openApiFullRaw).path("paths").path("/api/filter").path("get").path("parameters");
 
         assertThat(types(parameter(parameters, "page").path("schema"))).containsExactlyInAnyOrder("integer", "null");
-        assertThat(types(parameter(parameters, "uuidId").path("schema"))).containsExactly("string");
-        assertThat(types(parameter(parameters, "bigIntId").path("schema"))).containsExactly("integer");
+        assertThat(types(parameter(parameters, "uuidId").path("schema"))).containsExactlyInAnyOrder("string", "null");
+        assertThat(types(parameter(parameters, "bigIntId").path("schema"))).containsExactlyInAnyOrder("integer", "null");
 
         assertThat(parameter(parameters, "uuidId").path("required").asBoolean()).isFalse();
         assertThat(parameter(parameters, "bigIntId").path("required").asBoolean()).isFalse();

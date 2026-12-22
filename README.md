@@ -494,6 +494,7 @@ because it's exposed via the standard `java.util.ServiceLoader` mechanism. This 
 
 There is a single configurable property - `idsAsRef`, which is the equivalent of `enumsAsRef` in the standard Swagger v3 implementation.
 You can override it via `TypedIdsModelConverter.idsAsRef`, or using a system property `framefork.typed-ids.openapi.as-ref`.
+With `as-ref=false`, a typed id is documented as nullable wherever a `Long` or `UUID` with the same annotations would be.
 
 Under Spring Boot, the artifact additionally ships a dormant `@AutoConfiguration` that registers the converter as a Spring bean and binds
 the `framefork.typed-ids.openapi.as-ref` property through the standard Spring configuration (config/ENV/etc.) - so with SpringDoc you shouldn't
