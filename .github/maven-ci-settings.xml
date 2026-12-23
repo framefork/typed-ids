@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Maven settings for CI only: Maven asks Google's mirror of Maven Central first, and Maven Central for everything that the mirror does not deliver.
+	gradle-build.yml passes this file in MAVEN_ARGS. To switch the mirror off, remove MAVEN_ARGS there.
+
+	This is an extra repository and not a <mirror>: a <mirror> of central replaces it, so nothing would be left to fall back to.
+	Repositories from the settings come before the central of Maven's super POM, and Maven asks the next repository after a 404 and after any other error.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+	<profiles>
+		<profile>
+			<id>google-maven-central</id>
+			<properties>
+				<!-- Go to Maven Central at once when the mirror fails. By default, Maven waits 5, 10 and 15 seconds and retries for each file that gets a 429 or 503. -->
+				<aether.connector.http.retryHandler.count.google-maven-central>0</aether.connector.http.retryHandler.count.google-maven-central>
+			</properties>
+			<repositories>
+				<repository>
+					<id>google-maven-central</id>
+					<url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+					<snapshots>
+						<enabled>false</enabled>
+					</snapshots>
+				</repository>
+			</repositories>
+			<pluginRepositories>
+				<pluginRepository>
+					<id>google-maven-central</id>
+					<url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+					<snapshots>
+						<enabled>false</enabled>
+					</snapshots>
+				</pluginRepository>
+			</pluginRepositories>
+		</profile>
+	</profiles>
+
+	<!-- Not activeByDefault: Maven's downloader reads the properties only of the profiles that are listed here. -->
+	<activeProfiles>
+		<activeProfile>google-maven-central</activeProfile>
+	</activeProfiles>
+</settings>

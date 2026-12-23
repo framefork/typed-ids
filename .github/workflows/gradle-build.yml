@@ -19,6 +19,7 @@ jobs:
   maven-index-processor:
     name: Index processor in Maven builds
     runs-on: ubuntu-24.04
+    timeout-minutes: 20 # the job takes about two; a repository that hangs would keep Maven waiting for each file
     env:
       GRADLE_OPTS: "-Dorg.gradle.console=plain -Dorg.gradle.daemon=false -Dorg.gradle.logging.stacktrace=all"
       # Any version works, as long as both steps use the same one.
@@ -26,29 +27,36 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - name: Set up Java and Gradle
+        uses: framefork/framefork-gradle-plugins/.github/actions/setup-gradle-build@v0.12.0
         with:
-          distribution: 'temurin'
+          # The cache of the build job above, which holds everything that this job's Gradle tasks need. Its warm-up saves it, this job only restores it.
+          # The two jobs start together, so after a dependency change this job starts from the newest earlier cache and downloads the difference.
+          cache-name: build
+          save-cache: 'false'
           # >= 21: the org.framefork.build plugin artifact requires a JVM 21+ runtime to resolve on the buildscript classpath.
           # The Maven builds run on it too, so the classpath-discovery wiring needs the proc=full that the README documents for JDK 23+.
           java-version: 25
-          # setup-gradle caches the Gradle User Home; this caches ~/.m2/repository for the Maven builds.
-          cache: maven
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      # The lockfiles are in the key because Maven also downloads the dependencies of the two modules that the next step publishes.
+      # The settings are in it because Maven downloads a file again when the repository it came from is no longer configured.
+      - name: Cache the Maven distribution and the files that Maven downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          # basic: the MIT-licensed caching on the GitHub Actions cache; the default 'enhanced' loads a proprietary component under Gradle's Terms of Use
-          cache-provider: basic
-          # writable on master and release-* branches; GitHub scopes cache entries per branch, so each release branch keeps its own entries
-          cache-read-only: ${{ github.ref != 'refs/heads/master' && !startsWith(github.ref, 'refs/heads/release-') }}
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper/dists
+          key: maven-index-processor-${{ hashFiles('.github/maven-ci-settings.xml', 'testing/testing-typed-ids-index-java-classes-processor-maven/pom.xml', 'testing/testing-typed-ids-index-java-classes-processor-maven/.mvn/wrapper/maven-wrapper.properties', 'modules/typed-ids/gradle.lockfile', 'modules/typed-ids-index-java-classes-processor/gradle.lockfile') }}
+          restore-keys: maven-index-processor-
 
       - name: Publish typed-ids and the index processor to the local Maven repository
         run: ./gradlew :typed-ids:publishToMavenLocal :typed-ids-index-java-classes-processor:publishToMavenLocal -Pversion="$TYPED_IDS_VERSION"
 
       # Uses the Maven version pinned by the project's Maven wrapper, not the Maven of the runner image.
       - name: Check the index in Maven builds
+        env:
+          # Google's mirror of Maven Central first, then Maven Central, which refuses some GitHub runners with 429. Remove this to switch the mirror off.
+          MAVEN_ARGS: --settings ${{ github.workspace }}/.github/maven-ci-settings.xml
         run: testing/testing-typed-ids-index-java-classes-processor-maven/run-maven-index-check.sh "$TYPED_IDS_VERSION"
 
       - name: Upload Test Report
