@@ -19,6 +19,7 @@ jobs:
   maven-index-processor:
     name: Index processor in Maven builds
     runs-on: ubuntu-24.04
+    timeout-minutes: 20 # the job takes about two; a repository that hangs would keep Maven waiting for each file
     env:
       GRADLE_OPTS: "-Dorg.gradle.console=plain -Dorg.gradle.daemon=false -Dorg.gradle.logging.stacktrace=all"
       # Any version works, as long as both steps use the same one.
@@ -38,13 +39,14 @@ jobs:
           java-version: 25
 
       # The lockfiles are in the key because Maven also downloads the dependencies of the two modules that the next step publishes.
+      # The settings are in it because Maven downloads a file again when the repository it came from is no longer configured.
       - name: Cache the Maven distribution and the files that Maven downloads
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.m2/repository
             ~/.m2/wrapper/dists
-          key: maven-index-processor-${{ hashFiles('testing/testing-typed-ids-index-java-classes-processor-maven/pom.xml', 'testing/testing-typed-ids-index-java-classes-processor-maven/.mvn/wrapper/maven-wrapper.properties', 'modules/typed-ids/gradle.lockfile', 'modules/typed-ids-index-java-classes-processor/gradle.lockfile') }}
+          key: maven-index-processor-${{ hashFiles('.github/maven-ci-settings.xml', 'testing/testing-typed-ids-index-java-classes-processor-maven/pom.xml', 'testing/testing-typed-ids-index-java-classes-processor-maven/.mvn/wrapper/maven-wrapper.properties', 'modules/typed-ids/gradle.lockfile', 'modules/typed-ids-index-java-classes-processor/gradle.lockfile') }}
           restore-keys: maven-index-processor-
 
       - name: Publish typed-ids and the index processor to the local Maven repository
@@ -52,6 +54,9 @@ jobs:
 
       # Uses the Maven version pinned by the project's Maven wrapper, not the Maven of the runner image.
       - name: Check the index in Maven builds
+        env:
+          # Google's mirror of Maven Central first, then Maven Central, which refuses some GitHub runners with 429. Remove this to switch the mirror off.
+          MAVEN_ARGS: --settings ${{ github.workspace }}/.github/maven-ci-settings.xml
         run: testing/testing-typed-ids-index-java-classes-processor-maven/run-maven-index-check.sh "$TYPED_IDS_VERSION"
 
       - name: Upload Test Report
